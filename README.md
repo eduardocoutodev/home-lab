@@ -1,5 +1,7 @@
 # Eduardo Couto Home Lab
 
+See the [private K3s cluster guide](k3s/README.md) for worker onboarding and firewall configuration.
+
 ## Architecture of the solution
 
 ![Eduardo Couto Architecuture Diagram](./assets/architecture.svg)
