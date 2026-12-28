@@ -34,6 +34,7 @@
 
 - Infrastructure:
     - Headlamp:
+        id: headlamp-service
         icon: mdi-kubernetes
         href: https://headlamp.home.eduardocouto.dev/
         description: Kubernetes and Flux status

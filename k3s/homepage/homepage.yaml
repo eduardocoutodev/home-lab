@@ -83,6 +83,10 @@ spec:
               mountPath: /app/config/widgets.yaml
               subPath: widgets.yaml
               readOnly: true
+            - name: config
+              mountPath: /app/config/custom.js
+              subPath: custom.js
+              readOnly: true
       volumes:
         - name: runtime-config
           emptyDir: {}
