@@ -13,6 +13,10 @@
         icon: paperless-ngx.png
         href: https://paperless.home.eduardocouto.dev/
         description: Document archive
+    - Home Assistant:
+        icon: home-assistant.png
+        href: https://home-assistant.home.eduardocouto.dev/
+        description: Smart home controls
     - ezBookkeeping:
         icon: mdi-cash-multiple
         href: https://ezbookkeeping.home.eduardocouto.dev/

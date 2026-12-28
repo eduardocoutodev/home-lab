@@ -56,3 +56,13 @@ dashboard.home.eduardocouto.dev:53 {
 }
 
 import /etc/private-dns-extra/*.server
+
+home-assistant.home.eduardocouto.dev:53 {
+    bind 100.77.151.23
+    errors
+    hosts /dev/null {
+        100.77.151.23 home-assistant.home.eduardocouto.dev
+        no_reverse
+        ttl 60
+    }
+}
