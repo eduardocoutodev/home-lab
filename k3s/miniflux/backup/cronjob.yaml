@@ -1,0 +1,76 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: miniflux-backup
+spec:
+  schedule: "25 3 * * *"
+  timeZone: Etc/UTC
+  suspend: false
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 1800
+      template:
+        metadata:
+          labels:
+            app: miniflux-backup
+        spec:
+          automountServiceAccountToken: false
+          nodeSelector:
+            kubernetes.io/hostname: oracle-eduardo-vm
+          restartPolicy: Never
+          containers:
+            - name: dump
+              image: docker.io/library/postgres:19.0@sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8
+              command: ["/bin/sh", "-ec"]
+              args:
+                - |
+                  umask 077
+                  for attempt in $(seq 1 15); do
+                    if pg_isready -q; then break; fi
+                    sleep 2
+                  done
+                  if pg_dump --no-password --format=custom --file=/backup/miniflux.dump; then
+                    touch /backup/ready
+                  else
+                    touch /backup/failed
+                    exit 1
+                  fi
+              env:
+                - name: PGHOST
+                  value: postgres
+                - name: PGUSER
+                  value: miniflux
+                - name: PGDATABASE
+                  value: miniflux
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: miniflux-auth
+                      key: database-password
+              volumeMounts:
+                - name: backup
+                  mountPath: /backup
+            - name: upload
+              image: docker.io/restic/restic:0.20.0@sha256:93999df80d4ac6cb148e82d2ef1fe6a81996f17ff535e772723538211b31555a
+              command: ["/bin/sh", "-ec"]
+              args:
+                - |
+                  until test -f /backup/ready; do
+                    if test -f /backup/failed; then exit 1; fi
+                    sleep 2
+                  done
+                  exec restic --no-cache backup --host home-lab --tag miniflux /backup/miniflux.dump
+              envFrom:
+                - secretRef:
+                    name: miniflux-r2
+              volumeMounts:
+                - name: backup
+                  mountPath: /backup
+                  readOnly: true
+          volumes:
+            - name: backup
+              emptyDir: {}

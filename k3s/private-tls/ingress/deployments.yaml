@@ -1,0 +1,109 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: miniflux-private-dns
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: miniflux-private-dns
+  template:
+    metadata:
+      labels:
+        app: miniflux-private-dns
+    spec:
+      automountServiceAccountToken: false
+      hostNetwork: true
+      nodeSelector:
+        kubernetes.io/hostname: rpi-5
+      containers:
+        - name: coredns
+          image: docker.io/coredns/coredns:1.15.0@sha256:0a9d8c8ddf34347eb59aad9a8784f0710de88d6d112726d11d271f9bc6daca26
+          args: ["-conf", "/etc/private-dns/Corefile"]
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+              add: [NET_BIND_SERVICE]
+          volumeMounts:
+            - name: configuration
+              mountPath: /etc/private-dns
+              readOnly: true
+      volumes:
+        - name: configuration
+          configMap:
+            name: miniflux-private-dns
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: miniflux-private-https
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: miniflux-private-https
+  template:
+    metadata:
+      labels:
+        app: miniflux-private-https
+    spec:
+      automountServiceAccountToken: false
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      nodeSelector:
+        kubernetes.io/hostname: rpi-5
+      containers:
+        - name: nginx
+          image: docker.io/library/nginx:1.30.9@sha256:3365b0811db5367912f2591c660ec6b4ec3795f3a9e02f675104d1bd25bbb652
+          command: ["nginx", "-c", "/etc/private-https/nginx.conf", "-g", "daemon off;"]
+          readinessProbe:
+            tcpSocket:
+              port: 443
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+              add: [CHOWN, NET_BIND_SERVICE, SETGID, SETUID]
+          volumeMounts:
+            - name: configuration
+              mountPath: /etc/private-https
+              readOnly: true
+            - name: tls
+              mountPath: /etc/miniflux-tls
+              readOnly: true
+            - name: karakeep-tls
+              mountPath: /etc/karakeep-tls
+              readOnly: true
+            - name: grafana-tls
+              mountPath: /etc/grafana-tls
+              readOnly: true
+            - name: paperless-tls
+              mountPath: /etc/paperless-tls
+              readOnly: true
+            - name: dashboard-tls
+              mountPath: /etc/dashboard-tls
+              readOnly: true
+      volumes:
+        - name: configuration
+          configMap:
+            name: miniflux-private-https
+        - name: tls
+          secret:
+            secretName: miniflux-home-tls
+        - name: karakeep-tls
+          secret:
+            secretName: karakeep-home-tls
+        - name: grafana-tls
+          secret:
+            secretName: grafana-home-tls
+        - name: paperless-tls
+          secret:
+            secretName: paperless-home-tls
+        - name: dashboard-tls
+          secret:
+            secretName: dashboard-home-tls

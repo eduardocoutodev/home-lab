@@ -1,6 +1,6 @@
 # Private K3s cluster
 
-`oracle-eduardo-vm` hosts the control plane and also runs workloads. `rpi-4` and `rpi-5` run the K3s agent. All three are ARM64 and use Tailscale for node addresses. The `homelab-smoke/hello` Service is an internal HTTP test app.
+`oracle-eduardo-vm` hosts the control plane and also runs workloads. `rpi-4` and `rpi-5` run the K3s agent. All three are ARM64 and use Tailscale for node addresses. The internal HTTP test app `homelab-smoke/hello` can run on any ARM64 worker and is defined in [smoke.yaml](smoke.yaml).
 
 ## Add a worker
 
