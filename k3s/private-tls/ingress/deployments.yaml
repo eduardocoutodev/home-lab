@@ -88,6 +88,9 @@ spec:
             - name: dashboard-tls
               mountPath: /etc/dashboard-tls
               readOnly: true
+            - name: home-assistant-tls
+              mountPath: /etc/home-assistant-tls
+              readOnly: true
       volumes:
         - name: configuration
           configMap:
@@ -107,3 +110,7 @@ spec:
         - name: dashboard-tls
           secret:
             secretName: dashboard-home-tls
+        - name: home-assistant-tls
+          secret:
+            secretName: home-assistant-home-tls
+            optional: true
