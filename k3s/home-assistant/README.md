@@ -12,14 +12,7 @@ sudo k3s kubectl -n home-assistant port-forward deployment/home-assistant 8123:8
 
 With the tunnel running, open `http://127.0.0.1:8123/`.
 
-The [private HTTPS proxy](../private-tls/README.md) connects to Home Assistant over loopback on `rpi-5`. For a fresh install, add these settings under the top-level `http` key in `/config/configuration.yaml`, then restart Home Assistant. The running instance already has these settings.
-
-```yaml
-http:
-  use_x_forwarded_for: true
-  trusted_proxies:
-    - 127.0.0.1
-```
+The [private HTTPS proxy](../private-tls/README.md) connects to Home Assistant over loopback on `rpi-5`. The running instance trusts that proxy. For a fresh install, complete onboarding through the temporary tunnel. In **Settings → System → Network → HTTP server → Reverse proxy**, enable **Trust X-Forwarded-For** and add `127.0.0.1/32` to **Trusted proxies**. Apply the change and confirm it from the HTTPS URL. [Home Assistant HTTP server documentation](https://www.home-assistant.io/integrations/http/)
 
 ## Add the devices
 
