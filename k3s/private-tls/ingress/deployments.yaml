@@ -97,6 +97,9 @@ spec:
             - name: opengym-tls
               mountPath: /etc/opengym-tls
               readOnly: true
+            - name: trek-tls
+              mountPath: /etc/trek-tls
+              readOnly: true
       volumes:
         - name: configuration
           configMap:
@@ -127,4 +130,8 @@ spec:
         - name: opengym-tls
           secret:
             secretName: opengym-home-tls
+            optional: true
+        - name: trek-tls
+          secret:
+            secretName: trek-home-tls
             optional: true

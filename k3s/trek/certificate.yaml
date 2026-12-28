@@ -1,0 +1,13 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: trek-home
+  namespace: miniflux
+spec:
+  secretName: trek-home-tls
+  dnsNames:
+    - trek.home.eduardocouto.dev
+  issuerRef:
+    group: cert-manager.io
+    kind: ClusterIssuer
+    name: letsencrypt-cloudflare

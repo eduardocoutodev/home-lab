@@ -27,6 +27,11 @@
         href: https://opengym.home.eduardocouto.dev/
         description: Workout and body-weight tracking
         siteMonitor: http://opengym.opengym.svc.cluster.local:80/api/health
+    - TREK:
+        icon: mdi-map-marker-path
+        href: https://trek.home.eduardocouto.dev/
+        description: Trips, itineraries and bookings
+        siteMonitor: http://trek.trek.svc.cluster.local:3000/api/health/ready
     - ezBookkeeping:
         icon: mdi-cash-multiple
         href: https://ezbookkeeping.home.eduardocouto.dev/
