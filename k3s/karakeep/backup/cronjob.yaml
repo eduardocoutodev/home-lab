@@ -1,0 +1,59 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: karakeep-backup
+spec:
+  schedule: "45 3 * * *"
+  timeZone: Etc/UTC
+  suspend: false
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 1800
+      template:
+        metadata:
+          labels:
+            app: karakeep-backup
+        spec:
+          automountServiceAccountToken: false
+          nodeSelector:
+            kubernetes.io/hostname: oracle-eduardo-vm
+          restartPolicy: Never
+          initContainers:
+            - name: snapshot
+              image: docker.io/library/python:3.14.11-slim@sha256:6d1ef73b35eb9aa9e2e268517bc82e2e8ec7a74dbac397b46c70b020331084d0
+              command: [python, /opt/backup/snapshot.py]
+              volumeMounts:
+                - name: script
+                  mountPath: /opt/backup
+                  readOnly: true
+                - name: data
+                  mountPath: /data
+                  readOnly: true
+                - name: backup
+                  mountPath: /backup
+          containers:
+            - name: upload
+              image: docker.io/restic/restic:0.20.0@sha256:93999df80d4ac6cb148e82d2ef1fe6a81996f17ff535e772723538211b31555a
+              args: ["--no-cache", "backup", "--host", "home-lab", "--tag", "karakeep", "/backup"]
+              envFrom:
+                - secretRef:
+                    name: karakeep-r2
+              volumeMounts:
+                - name: backup
+                  mountPath: /backup
+                  readOnly: true
+          volumes:
+            - name: script
+              configMap:
+                name: karakeep-backup-script
+            - name: data
+              persistentVolumeClaim:
+                claimName: karakeep-data
+                readOnly: true
+            - name: backup
+              emptyDir:
+                sizeLimit: 15Gi

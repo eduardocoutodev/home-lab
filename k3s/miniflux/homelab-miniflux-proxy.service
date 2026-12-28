@@ -1,0 +1,12 @@
+[Unit]
+Description=Forward the loopback Miniflux socket to its K3s Service
+After=k3s.service
+Requires=k3s.service
+
+[Service]
+ExecStart=/lib/systemd/systemd-socket-proxyd --exit-idle-time=60s 10.43.200.226:8080
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes

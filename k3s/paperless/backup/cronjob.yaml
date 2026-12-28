@@ -1,0 +1,101 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: paperless-backup
+spec:
+  schedule: "5 4 * * *"
+  timeZone: Etc/UTC
+  suspend: false
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 3600
+      template:
+        metadata:
+          labels:
+            app: paperless-backup
+        spec:
+          automountServiceAccountToken: false
+          nodeSelector:
+            kubernetes.io/hostname: oracle-eduardo-vm
+          restartPolicy: Never
+          initContainers:
+            - name: export
+              image: ghcr.io/paperless-ngx/paperless-ngx:3.6.3@sha256:51992fd0d2b070a52c55b389025ee13d80991f05828f3c07b360e15d6a58b517
+              workingDir: /usr/src/paperless/src
+              command: ["/usr/local/bin/python", "manage.py"]
+              args: ["document_exporter", "/usr/src/paperless/export", "--delete"]
+              env:
+                - name: PAPERLESS_SECRET_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: paperless-auth
+                      key: secret-key
+                - name: PAPERLESS_DBENGINE
+                  value: postgresql
+                - name: PAPERLESS_DBHOST
+                  value: postgres
+                - name: PAPERLESS_DBNAME
+                  value: paperless
+                - name: PAPERLESS_DBUSER
+                  value: paperless
+                - name: PAPERLESS_DBPASS
+                  valueFrom:
+                    secretKeyRef:
+                      name: paperless-auth
+                      key: database-password
+                - name: PAPERLESS_REDIS
+                  value: redis://valkey:6379
+                - name: PAPERLESS_CONSUMER_DISABLE
+                  value: "true"
+                - name: PAPERLESS_TASK_WORKERS
+                  value: "1"
+                - name: PAPERLESS_WEBSERVER_WORKERS
+                  value: "1"
+              volumeMounts:
+                - name: media
+                  mountPath: /usr/src/paperless/media
+                - name: export
+                  mountPath: /usr/src/paperless/export
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 256Mi
+                limits:
+                  memory: 1Gi
+          containers:
+            - name: upload
+              image: docker.io/restic/restic:0.20.0@sha256:93999df80d4ac6cb148e82d2ef1fe6a81996f17ff535e772723538211b31555a
+              command: ["/bin/sh", "-ec"]
+              args:
+                - |
+                  exec restic --no-cache backup --host home-lab --tag paperless /source/export /source/consume
+              envFrom:
+                - secretRef:
+                    name: paperless-r2
+              volumeMounts:
+                - name: export
+                  mountPath: /source/export
+                  readOnly: true
+                - name: consume
+                  mountPath: /source/consume
+                  readOnly: true
+              resources:
+                requests:
+                  cpu: 25m
+                  memory: 64Mi
+                limits:
+                  memory: 512Mi
+          volumes:
+            - name: media
+              persistentVolumeClaim:
+                claimName: paperless-media
+            - name: export
+              persistentVolumeClaim:
+                claimName: paperless-export
+            - name: consume
+              persistentVolumeClaim:
+                claimName: paperless-consume

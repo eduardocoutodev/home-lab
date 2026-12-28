@@ -1,0 +1,13 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: dashboard-home
+  namespace: miniflux
+spec:
+  secretName: dashboard-home-tls
+  dnsNames:
+    - dashboard.home.eduardocouto.dev
+  issuerRef:
+    group: cert-manager.io
+    kind: ClusterIssuer
+    name: letsencrypt-cloudflare
