@@ -33,6 +33,11 @@
         description: Architecture diagrams
 
 - Infrastructure:
+    - Headlamp:
+        icon: mdi-kubernetes
+        href: https://headlamp.home.eduardocouto.dev/
+        description: Kubernetes and Flux status
+        siteMonitor: http://headlamp.headlamp.svc.cluster.local/
     - Grafana:
         icon: grafana.png
         href: https://grafana.home.eduardocouto.dev/d/home-lab-overview/home-lab-overview

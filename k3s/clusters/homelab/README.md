@@ -25,7 +25,7 @@ Flux first reconciles the shared StorageClass, smoke test, and Homepage. The smo
 
 Miniflux, Karakeep, Paperless, observability and the standalone backup jobs start suspended. For each app, verify its existing Secrets and PVCs using its deployment guide. Confirm a recent recoverable backup, review the rendered manifests against the live workload, then remove `suspend: true` from its entry and push the change. Wait for the app to become Ready before enabling its standalone backup entry. Paperless includes its backup job in the app manifests, so provision its backup Secret before enabling Paperless.
 
-Flux uses the existing names and namespaces and starts with pruning disabled for every workload. Keep app credentials in Kubernetes Secrets. The shared private DNS, TLS certificates and ingress follow the [private HTTPS guide](../../private-tls/README.md). Host-level worker configuration follows the [cluster guide](../../README.md).
+Flux uses the existing names and namespaces and starts with pruning disabled for every workload. Keep app credentials in Kubernetes Secrets. Flux manages [Headlamp](../../headlamp/README.md), its certificate, and the shared private DNS and HTTPS proxy. Other certificates and the issuer follow the [private HTTPS guide](../../private-tls/README.md). Host-level worker configuration follows the [cluster guide](../../README.md).
 
 ## Add an app
 

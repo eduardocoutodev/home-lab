@@ -5,3 +5,4 @@ resources:
   - storage.yaml
   - apps.yaml
   - backups.yaml
+  - headlamp.yaml
