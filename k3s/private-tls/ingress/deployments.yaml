@@ -88,9 +88,6 @@ spec:
             - name: dashboard-tls
               mountPath: /etc/dashboard-tls
               readOnly: true
-            - name: headlamp-tls
-              mountPath: /etc/headlamp-tls
-              readOnly: true
       volumes:
         - name: configuration
           configMap:
@@ -110,6 +107,3 @@ spec:
         - name: dashboard-tls
           secret:
             secretName: dashboard-home-tls
-        - name: headlamp-tls
-          secret:
-            secretName: headlamp-home-tls

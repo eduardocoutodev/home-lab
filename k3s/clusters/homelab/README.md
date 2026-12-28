@@ -14,7 +14,7 @@ kubectl wait --for=condition=Established --timeout=120s \
   crd/kustomizations.kustomize.toolkit.fluxcd.io
 kubectl apply --server-side --field-manager=kustomize-controller \
   -f k3s/clusters/homelab/sync.yaml
-flux get kustomizations
+kubectl -n flux-system get gitrepositories,kustomizations
 ```
 
 The initial rollout follows `codex/homelab-flux`. After merging the PR, switch `spec.ref.branch` in [sync.yaml](sync.yaml) to `main`, land that change on `main`, and apply the updated sync manifest. Keep the rollout branch available until Flux reports a successful reconciliation from `main`.
@@ -31,4 +31,4 @@ Flux uses the existing names and namespaces and starts with pruning disabled for
 
 1. Create a directory under `k3s/` with a `kustomization.yaml` listing the app resources. For a maintained upstream Helm chart, include a Flux `HelmRelease` and an `OCIRepository` or `HelmRepository` as appropriate. Pin the chart version, confirm the selected images support ARM64, and reference existing Secrets for credentials. [Flux Helm guide](https://fluxcd.io/flux/guides/helmreleases/)
 2. Register the directory in [apps.yaml](apps.yaml). Add `dependsOn: [{name: storage}]` if the app uses the shared `homelab-local-retain` StorageClass. For persistent data, record the backup and restore procedure in the app directory. Private HTTP apps can use the existing DNS and HTTPS proxy.
-3. Review `kubectl kustomize k3s/<app>` and render the chart with its pinned version and app values if using Helm. Push the change and check `flux get kustomizations` and, for charts, `flux get helmreleases -A`.
+3. Review `kubectl kustomize k3s/<app>` and render the chart with its pinned version and app values if using Helm. Push the change and check `kubectl -n flux-system get kustomizations` and, for charts, `kubectl get helmreleases -A`.

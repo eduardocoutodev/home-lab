@@ -32,7 +32,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: ./k3s/private-tls/ingress
+  path: ./k3s/private-tls/ingress-with-headlamp
   prune: false
   wait: true
   dependsOn:
