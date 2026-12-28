@@ -31,6 +31,7 @@ Create the namespace and provision the `grafana-admin` Secret with a `password` 
 ```bash
 k() { sudo k3s kubectl "$@"; }
 k apply -f k3s/observability/namespace.yaml
+k apply -k k3s/infrastructure/storage
 k apply -k k3s/observability
 k apply -f k3s/private-tls/certificates/grafana.yaml
 k -n miniflux wait --for=condition=Ready certificate/grafana-home --timeout=300s

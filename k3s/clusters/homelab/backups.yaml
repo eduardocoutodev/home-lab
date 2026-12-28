@@ -1,0 +1,31 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: miniflux-backup
+  namespace: flux-system
+spec:
+  interval: 10m
+  path: ./k3s/miniflux/backup
+  prune: false
+  suspend: true
+  dependsOn:
+    - name: miniflux
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: karakeep-backup
+  namespace: flux-system
+spec:
+  interval: 10m
+  path: ./k3s/karakeep/backup
+  prune: false
+  suspend: true
+  dependsOn:
+    - name: karakeep
+  sourceRef:
+    kind: GitRepository
+    name: flux-system

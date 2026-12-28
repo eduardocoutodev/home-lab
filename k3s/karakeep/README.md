@@ -23,6 +23,7 @@ A new empty database requires initial administrator registration. Enable signups
 
 ```bash
 k() { sudo k3s kubectl "$@"; }
+k apply -k k3s/infrastructure/storage
 k apply -k k3s/karakeep
 k apply -f k3s/private-tls/certificates/karakeep.yaml
 k -n miniflux wait --for=condition=Ready certificate/karakeep-home --timeout=300s

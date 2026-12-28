@@ -55,6 +55,7 @@ Apply the app resources, then request the certificate and wait for it before cha
 
 ```bash
 k() { sudo k3s kubectl "$@"; }
+k apply -k k3s/infrastructure/storage
 k apply -k k3s/paperless
 k -n paperless wait --for=condition=Ready pod -l app=postgres --timeout=300s
 k -n paperless wait --for=condition=Ready pod -l app=valkey --timeout=300s
