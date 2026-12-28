@@ -91,6 +91,12 @@ spec:
             - name: home-assistant-tls
               mountPath: /etc/home-assistant-tls
               readOnly: true
+            - name: mealie-tls
+              mountPath: /etc/mealie-tls
+              readOnly: true
+            - name: opengym-tls
+              mountPath: /etc/opengym-tls
+              readOnly: true
       volumes:
         - name: configuration
           configMap:
@@ -113,4 +119,12 @@ spec:
         - name: home-assistant-tls
           secret:
             secretName: home-assistant-home-tls
+            optional: true
+        - name: mealie-tls
+          secret:
+            secretName: mealie-home-tls
+            optional: true
+        - name: opengym-tls
+          secret:
+            secretName: opengym-home-tls
             optional: true

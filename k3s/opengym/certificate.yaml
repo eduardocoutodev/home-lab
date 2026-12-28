@@ -1,0 +1,13 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: opengym-home
+  namespace: miniflux
+spec:
+  secretName: opengym-home-tls
+  dnsNames:
+    - opengym.home.eduardocouto.dev
+  issuerRef:
+    group: cert-manager.io
+    kind: ClusterIssuer
+    name: letsencrypt-cloudflare

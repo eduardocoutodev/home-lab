@@ -17,6 +17,16 @@
         icon: home-assistant.png
         href: https://home-assistant.home.eduardocouto.dev/
         description: Smart home controls
+    - Mealie:
+        icon: mealie.png
+        href: https://mealie.home.eduardocouto.dev/
+        description: Recipes and meal planning
+        siteMonitor: http://mealie.mealie.svc.cluster.local:9000/api/app/about
+    - OpenGym:
+        icon: mdi-dumbbell
+        href: https://opengym.home.eduardocouto.dev/
+        description: Workout and body-weight tracking
+        siteMonitor: http://opengym.opengym.svc.cluster.local:80/api/health
     - ezBookkeeping:
         icon: mdi-cash-multiple
         href: https://ezbookkeeping.home.eduardocouto.dev/
