@@ -4,10 +4,6 @@ namespace: homepage
 resources:
   - homepage.yaml
 configMapGenerator:
-  - name: homepage-config
+  - name: homer-config
     files:
-      - config/services.yaml
-      - config/settings.yaml
-      - config/bookmarks.yaml
-      - config/widgets.yaml
-      - config/custom.js
+      - config/config.yml

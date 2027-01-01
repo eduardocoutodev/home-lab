@@ -19,7 +19,7 @@ kubectl -n flux-system get gitrepositories,kustomizations
 
 The initial rollout follows `codex/homelab-flux`. After merging the PR, switch `spec.ref.branch` in [sync.yaml](sync.yaml) to `main`, land that change on `main`, and apply the updated sync manifest. Keep the rollout branch available until Flux reports a successful reconciliation from `main`.
 
-Flux first reconciles the shared StorageClass, smoke test, and Homepage. The smoke pod requires an ARM64 worker. Check its response with `kubectl -n homelab-smoke port-forward svc/hello 18080:8080` and open `http://127.0.0.1:18080/`. Check Homepage at its current private URL.
+Flux first reconciles the shared StorageClass, smoke test, and Homer. The smoke pod requires an ARM64 worker. Check its response with `kubectl -n homelab-smoke port-forward svc/hello 18080:8080` and open `http://127.0.0.1:18080/`. Check Homer at its current private URL.
 
 ## Adopt existing apps
 

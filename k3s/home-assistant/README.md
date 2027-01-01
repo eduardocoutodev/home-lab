@@ -4,7 +4,7 @@ Home Assistant Container runs on `rpi-5`. It shares the Pi's network so it can r
 
 ## Open Home Assistant
 
-From a Tailscale-connected device, open [Home Assistant](https://home-assistant.home.eduardocouto.dev/) and create the owner account. The same link is under **Daily apps** in Homepage. You can also use a temporary loopback tunnel from a machine with cluster access.
+From a Tailscale-connected device, open [Home Assistant](https://home-assistant.home.eduardocouto.dev/) and create the owner account. The same link is under **Daily apps** in Homer. You can also use a temporary loopback tunnel from a machine with cluster access.
 
 ```bash
 sudo k3s kubectl -n home-assistant port-forward deployment/home-assistant 8123:8123
