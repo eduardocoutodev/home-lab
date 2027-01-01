@@ -1,0 +1,159 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: smoke
+  namespace: flux-system
+spec:
+  interval: 10m
+  path: ./k3s/smoke
+  prune: false
+  wait: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: homepage
+  namespace: flux-system
+spec:
+  interval: 10m
+  path: ./k3s/homepage
+  prune: false
+  wait: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: miniflux
+  namespace: flux-system
+spec:
+  interval: 10m
+  path: ./k3s/miniflux
+  prune: false
+  suspend: true
+  wait: true
+  dependsOn:
+    - name: storage
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: karakeep
+  namespace: flux-system
+spec:
+  interval: 10m
+  path: ./k3s/karakeep
+  prune: false
+  suspend: true
+  wait: true
+  dependsOn:
+    - name: storage
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: paperless
+  namespace: flux-system
+spec:
+  interval: 10m
+  path: ./k3s/paperless
+  prune: false
+  suspend: true
+  wait: true
+  dependsOn:
+    - name: storage
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: observability
+  namespace: flux-system
+spec:
+  interval: 10m
+  path: ./k3s/observability
+  prune: false
+  suspend: true
+  wait: true
+  dependsOn:
+    - name: storage
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: home-assistant
+  namespace: flux-system
+spec:
+  interval: 10m
+  path: ./k3s/home-assistant
+  prune: false
+  wait: true
+  dependsOn:
+    - name: storage
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: mealie
+  namespace: flux-system
+spec:
+  interval: 10m
+  path: ./k3s/mealie
+  prune: false
+  wait: true
+  dependsOn:
+    - name: storage
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: opengym
+  namespace: flux-system
+spec:
+  interval: 10m
+  path: ./k3s/opengym
+  prune: false
+  wait: true
+  dependsOn:
+    - name: storage
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: trek
+  namespace: flux-system
+spec:
+  interval: 10m
+  path: ./k3s/trek
+  prune: false
+  wait: true
+  dependsOn:
+    - name: storage
+  sourceRef:
+    kind: GitRepository
+    name: flux-system

@@ -4,6 +4,8 @@ The private hostname is `miniflux.home.eduardocouto.dev`. CoreDNS and nginx list
 
 ## Cluster setup
 
+The commands below deploy the base ingress without Headlamp. If Flux already manages the shared proxy, make routing changes in Git so it can apply the [overlay with Headlamp](ingress-with-headlamp/).
+
 Create a Cloudflare token scoped to `eduardocouto.dev` with **DNS Edit** and **Zone Read**. Store it as key `api-token` in the `cloudflare-dns-token` Secret in the `cert-manager` namespace. Keep the token valid for certificate renewals.
 
 ```bash

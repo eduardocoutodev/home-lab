@@ -88,6 +88,18 @@ spec:
             - name: dashboard-tls
               mountPath: /etc/dashboard-tls
               readOnly: true
+            - name: home-assistant-tls
+              mountPath: /etc/home-assistant-tls
+              readOnly: true
+            - name: mealie-tls
+              mountPath: /etc/mealie-tls
+              readOnly: true
+            - name: opengym-tls
+              mountPath: /etc/opengym-tls
+              readOnly: true
+            - name: trek-tls
+              mountPath: /etc/trek-tls
+              readOnly: true
       volumes:
         - name: configuration
           configMap:
@@ -107,3 +119,19 @@ spec:
         - name: dashboard-tls
           secret:
             secretName: dashboard-home-tls
+        - name: home-assistant-tls
+          secret:
+            secretName: home-assistant-home-tls
+            optional: true
+        - name: mealie-tls
+          secret:
+            secretName: mealie-home-tls
+            optional: true
+        - name: opengym-tls
+          secret:
+            secretName: opengym-home-tls
+            optional: true
+        - name: trek-tls
+          secret:
+            secretName: trek-home-tls
+            optional: true

@@ -13,6 +13,7 @@ printf 'password=%s\n' "$(openssl rand -hex 32)" |
   k -n miniflux create secret generic postgres-admin --from-env-file=/dev/stdin
 printf 'database-password=%s\nadmin-password=%s\n' "$(openssl rand -hex 32)" "$(openssl rand -hex 24)" |
   k -n miniflux create secret generic miniflux-auth --from-env-file=/dev/stdin
+k apply -k k3s/infrastructure/storage
 k apply -k k3s/miniflux
 k -n miniflux rollout status statefulset/postgres
 k -n miniflux rollout status deployment/miniflux

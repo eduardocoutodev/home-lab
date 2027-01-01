@@ -1,6 +1,8 @@
 # Private K3s cluster
 
-`oracle-eduardo-vm` hosts the control plane and also runs workloads. `rpi-4` and `rpi-5` run the K3s agent. All three are ARM64 and use Tailscale for node addresses. The internal HTTP test app `homelab-smoke/hello` can run on any ARM64 worker and is defined in [smoke.yaml](smoke.yaml).
+`oracle-eduardo-vm` hosts the control plane and also runs workloads. `rpi-4` and `rpi-5` run the K3s agent. All three are ARM64 and use Tailscale for node addresses. The internal HTTP test app `homelab-smoke/hello` runs on an ARM64 worker and is defined in [smoke/](smoke/).
+
+See the [Flux deployment guide](clusters/homelab/README.md) to bootstrap GitOps, adopt existing workloads, or add an app.
 
 ## Add a worker
 

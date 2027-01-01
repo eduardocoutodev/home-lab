@@ -54,3 +54,45 @@ dashboard.home.eduardocouto.dev:53 {
         ttl 60
     }
 }
+
+import /etc/private-dns-extra/*.server
+
+home-assistant.home.eduardocouto.dev:53 {
+    bind 100.77.151.23
+    errors
+    hosts /dev/null {
+        100.77.151.23 home-assistant.home.eduardocouto.dev
+        no_reverse
+        ttl 60
+    }
+}
+
+mealie.home.eduardocouto.dev:53 {
+    bind 100.77.151.23
+    errors
+    hosts /dev/null {
+        100.77.151.23 mealie.home.eduardocouto.dev
+        no_reverse
+        ttl 60
+    }
+}
+
+opengym.home.eduardocouto.dev:53 {
+    bind 100.77.151.23
+    errors
+    hosts /dev/null {
+        100.77.151.23 opengym.home.eduardocouto.dev
+        no_reverse
+        ttl 60
+    }
+}
+
+trek.home.eduardocouto.dev:53 {
+    bind 100.77.151.23
+    errors
+    hosts /dev/null {
+        100.77.151.23 trek.home.eduardocouto.dev
+        no_reverse
+        ttl 60
+    }
+}

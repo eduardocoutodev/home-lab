@@ -1,0 +1,5 @@
+# OpenGym
+
+Open [OpenGym](https://opengym.home.eduardocouto.dev/) from a Tailscale-connected device or from **Daily apps** in Homer. Create your profile at that HTTPS address so the passkey is bound to the correct hostname. The first profile becomes the administrator. To restrict new profiles after setup, set `INVITE_ONLY: "1"` under `api.env` in the HelmRelease and use the admin dashboard to generate invites.
+
+The upstream Helm chart runs one API and web pod with the `opengym-data` claim mounted at `/data`. For a full backup, stop writes by suspending the HelmRelease and scaling the deployment to zero. Mount the claim in a temporary pod and archive the complete directory, including uploads and generated keys. Store the archive off the node. To restore, extract the archive to the stopped deployment’s claim. After backing up or restoring, scale the deployment back to one replica and resume the HelmRelease. Keep the same HTTPS hostname when restoring passkeys. [OpenGym self-hosting guide](https://github.com/DuarteSantos8/openGym/blob/v1.4.7/docs/SELF_HOSTING.md)

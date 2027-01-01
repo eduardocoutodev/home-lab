@@ -1,0 +1,9 @@
+headlamp.home.eduardocouto.dev:53 {
+    bind 100.77.151.23
+    errors
+    hosts /dev/null {
+        100.77.151.23 headlamp.home.eduardocouto.dev
+        no_reverse
+        ttl 60
+    }
+}

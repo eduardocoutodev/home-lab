@@ -1,27 +1,15 @@
-# Homepage
+# Homer
 
-Open [Home Lab](https://dashboard.home.eduardocouto.dev/) while connected to Tailscale. Homepage uses the [shared private DNS and HTTPS proxy](../private-tls/README.md) on `rpi-5`.
+Open [Home Lab](https://dashboard.home.eduardocouto.dev/) while connected to Tailscale. Homer uses the [shared private DNS and HTTPS proxy](../private-tls/README.md) on `rpi-5`. The Flux Kustomization, namespace, Deployment and Service retain the name `homepage` so Homer rolls out in place behind the existing proxy.
 
-The [service list](config/services.yaml) groups the existing app URLs under Daily apps, Development, and Infrastructure. Miniflux, Karakeep, and Grafana have HTTP status checks against their cluster Services. Paperless-ngx uses its private browser URL. The Docker tiles use the addresses from their Compose files, including Pi-hole’s home LAN address. Use the Grafana Home Lab Overview tile for workload and backup status.
+Edit [config.yml](config/config.yml) to change dashboard links or settings. The ConfigMap name changes with the config so Flux rolls out a new pod. Use the Grafana Home Lab Overview card for workload and backup status.
 
-## Deploy and update
+## Verify the rollout
 
-Run on the K3s control plane after the shared private HTTPS controller is installed.
-
-```bash
-k() { sudo k3s kubectl "$@"; }
-k apply -k k3s/homepage
-k -n homepage rollout status deployment/homepage --timeout=180s
-k apply -f k3s/private-tls/certificates/dashboard.yaml
-k -n miniflux wait --for=condition=Ready certificate/dashboard-home --timeout=300s
-k apply -k k3s/private-tls/ingress
-k -n miniflux rollout status deployment/miniflux-private-dns --timeout=120s
-k -n miniflux rollout status deployment/miniflux-private-https --timeout=120s
-```
-
-After editing the service list or dashboard settings, run `k apply -k k3s/homepage` to roll out the new configuration.
+After Flux reconciles the dashboard, check the Deployment from a machine with cluster access and the HTTPS endpoints from a Tailscale-connected device.
 
 ```bash
-dig @100.77.151.23 dashboard.home.eduardocouto.dev A +short
-curl --fail https://dashboard.home.eduardocouto.dev/api/healthcheck
+kubectl -n homepage rollout status deployment/homepage --timeout=180s
+curl --fail https://dashboard.home.eduardocouto.dev/
+curl --fail https://dashboard.home.eduardocouto.dev/assets/config.yml
 ```

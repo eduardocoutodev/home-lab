@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: miniflux-private-dns
+spec:
+  template:
+    spec:
+      containers:
+        - name: coredns
+          volumeMounts:
+            - name: headlamp-route
+              mountPath: /etc/private-dns-extra
+              readOnly: true
+      volumes:
+        - name: headlamp-route
+          configMap:
+            name: headlamp-private-route
+            items:
+              - key: headlamp.server
+                path: headlamp.server
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: miniflux-private-https
+spec:
+  template:
+    spec:
+      containers:
+        - name: nginx
+          volumeMounts:
+            - name: headlamp-route
+              mountPath: /etc/private-https-extra
+              readOnly: true
+            - name: headlamp-tls
+              mountPath: /etc/headlamp-tls
+              readOnly: true
+      volumes:
+        - name: headlamp-route
+          configMap:
+            name: headlamp-private-route
+            items:
+              - key: headlamp.conf
+                path: headlamp.conf
+        - name: headlamp-tls
+          secret:
+            secretName: headlamp-home-tls
